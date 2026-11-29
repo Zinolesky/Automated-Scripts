@@ -1,3 +1,3 @@
 @echo off
-python "D:\Users\PycharmProjects\Automated Scripts\anime_script.py"
+python "D:\Users\Zinolesky\PycharmProjects\Automated Scripts\anime_script.py"
 pause

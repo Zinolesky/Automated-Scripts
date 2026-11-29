@@ -2,8 +2,8 @@ import os
 import shutil
 import re
 
-source_path = r"C:\Users\EFEZINO\Downloads"
-target_base_path = r"D:\Users\Videos\Series\Anime"
+source_path = r"D:\Users\Zinolesky\Downloads"
+target_base_path = r"D:\Users\Zinolesky\Videos\Series\Anime"
 
 
 def extract_anime_info(file_name):

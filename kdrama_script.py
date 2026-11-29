@@ -2,8 +2,11 @@ import os
 import shutil
 import re
 
-source_path = r"C:\Users\EFEZINO\Downloads"
-target_base_path = r"D:\Users\Videos\Series\K drama"
+source_paths = [
+    r"D:\Users\Zinolesky\Downloads",
+    r"D:\Users\Zinolesky\Downloads\Video",
+]
+target_base_path = r"D:\Users\Zinolesky\Videos\Series\K drama"
 
 
 def extract_kdrama_name(file_name):
@@ -53,7 +56,8 @@ def extract_kdrama_name(file_name):
 def move():
     print("=" * 80)
     print(" K-DRAMA FILE MOVER (Automatic)")
-    print(f" Source: {source_path}")
+    for src in source_paths:
+        print(f" Source: {src}")
     print(f" Target Base: {target_base_path}")
     print("=" * 80)
 
@@ -64,40 +68,47 @@ def move():
     moved_count = 0
     skipped_crdownload = 0
 
-    all_files = sorted(os.listdir(source_path))
-
-    for file_name in all_files:
-        # Ignore incomplete browser downloads (.crdownload, .part, .tmp)
-        if file_name.lower().endswith((".crdownload", ".part", ".tmp")):
-            skipped_crdownload += 1
+    for src in source_paths:
+        if not os.path.exists(src):
             continue
 
-        # Only process .mp4 and .srt files
-        if not file_name.lower().endswith((".mp4", ".srt")):
-            continue
+        all_files = sorted(os.listdir(src))
 
-        # Check if this file has season/episode pattern indicating a series episode
-        if not re.search(r'(?:S\d+)?E(?:pisode|p)?\s*\d+', file_name, re.IGNORECASE):
-            continue
+        for file_name in all_files:
+            old_path = os.path.join(src, file_name)
+            if not os.path.isfile(old_path):
+                continue
 
-        folder_title = extract_kdrama_name(file_name)
-        if not folder_title:
-            continue
+            # Ignore incomplete browser downloads (.crdownload, .part, .tmp)
+            if file_name.lower().endswith((".crdownload", ".part", ".tmp")):
+                skipped_crdownload += 1
+                continue
 
-        target_folder = os.path.join(target_base_path, folder_title)
-        if not os.path.exists(target_folder):
-            os.makedirs(target_folder, exist_ok=True)
-            print(f"\n[+] Created folder: '{target_folder}'")
+            # Only process .mp4 and .srt files
+            if not file_name.lower().endswith((".mp4", ".srt")):
+                continue
 
-        old_path = os.path.join(source_path, file_name)
-        new_path = os.path.join(target_folder, file_name)
+            # Check if this file has season/episode pattern indicating a series episode
+            if not re.search(r'(?:S\d+)?E(?:pisode|p)?\s*\d+', file_name, re.IGNORECASE):
+                continue
 
-        try:
-            shutil.move(old_path, new_path)
-            print(f" -> Moved: {file_name} -> {folder_title}\\")
-            moved_count += 1
-        except Exception as e:
-            print(f"[!] Error moving '{file_name}': {e}")
+            folder_title = extract_kdrama_name(file_name)
+            if not folder_title:
+                continue
+
+            target_folder = os.path.join(target_base_path, folder_title)
+            if not os.path.exists(target_folder):
+                os.makedirs(target_folder, exist_ok=True)
+                print(f"\n[+] Created folder: '{target_folder}'")
+
+            new_path = os.path.join(target_folder, file_name)
+
+            try:
+                shutil.move(old_path, new_path)
+                print(f" -> Moved: {file_name} -> {folder_title}\\")
+                moved_count += 1
+            except Exception as e:
+                print(f"[!] Error moving '{file_name}': {e}")
 
     print("\n" + "=" * 80)
     print(f"Finished! Successfully moved {moved_count} file(s).")
