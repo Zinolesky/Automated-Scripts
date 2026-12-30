@@ -20,21 +20,36 @@ Automated Python utilities designed to monitor download directories, extract ser
 | `anime_script.py` | Extracts anime series title and season information, sorting downloads into categorized anime series directories. |
 | `kdrama_script.py` | Normalizes Asian drama titles, handles companion `.srt` subtitle files, and routes media into organized show folders. |
 | `move_script.py` | Interactive CLI file-routing utility supporting custom source/destination directory inputs, prefix filters, and format restrictions. |
+| `tech_script.py` | Detects programming/tech tutorial videos and routes them into a dedicated `Tech` library folder. |
+| `run_all_sorters.py` | Unified runner executing `anime_script`, `kdrama_script`, and `tech_script` sequentially with rotating log output (`sorter.log`). |
 | `rename_script.py` | Batch filename cleaner and collision-safe file mover. |
+
+---
+
+## Configuration (`MEDIA_BASE_DIR`)
+
+All scripts resolve `Downloads` and `Videos` folders relative to the `MEDIA_BASE_DIR` environment variable, defaulting to your home directory (`~`). Override it before running if your media library lives on another drive:
+
+```cmd
+set MEDIA_BASE_DIR=D:\Users\Zinolesky
+```
 
 ---
 
 ## Running Locally
 
-Execute any of the sorting scripts directly with Python:
+Execute individual sorting scripts or the unified runner with Python:
 
 ```bash
+python run_all_sorters.py
 python anime_script.py
 python kdrama_script.py
+python tech_script.py
 ```
 
 Or trigger the Windows startup batch files:
 ```cmd
 move_anime_startup.bat
 move_kdrama_startup.bat
+move_tech_startup.bat
 ```
