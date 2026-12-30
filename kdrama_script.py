@@ -2,11 +2,12 @@ import os
 import shutil
 import re
 
+BASE_DIR = os.environ.get("MEDIA_BASE_DIR", os.path.expanduser("~"))
 source_paths = [
-    r"D:\Users\Zinolesky\Downloads",
-    r"D:\Users\Zinolesky\Downloads\Video",
+    os.path.join(BASE_DIR, "Downloads"),
+    os.path.join(BASE_DIR, "Downloads", "Video"),
 ]
-target_base_path = r"D:\Users\Zinolesky\Videos\Series\K drama"
+target_base_path = os.path.join(BASE_DIR, "Videos", "Series", "K drama")
 
 
 def extract_kdrama_name(file_name):

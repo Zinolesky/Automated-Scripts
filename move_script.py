@@ -1,14 +1,14 @@
 import os
 import shutil
 
-source_folder_path = input("Source folder name: C:\\Users\\taigb\\")
-target_folder_path = input("Target folder name: C:\\Users\\taigb\\")
+BASE_DIR = os.environ.get("MEDIA_BASE_DIR", os.path.expanduser("~"))
+source_folder_path = input(f"Source folder name ({BASE_DIR}): ")
+target_folder_path = input(f"Target folder name ({BASE_DIR}): ")
 starts_with = input("Starts with?: ")
 ends_with = input("File format?: ")
 
-source_path = fr"C:\Users\taigb\{source_folder_path}"
-
-target_path = fr"C:\Users\taigb\{target_folder_path}"
+source_path = os.path.join(BASE_DIR, source_folder_path)
+target_path = os.path.join(BASE_DIR, target_folder_path)
 
 
 def move():

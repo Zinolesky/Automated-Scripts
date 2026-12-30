@@ -2,7 +2,8 @@ import os
 import shutil
 import re
 
-source_path = r"C:\Users\taigb\Downloads"
+BASE_DIR = os.environ.get("MEDIA_BASE_DIR", os.path.expanduser("~"))
+source_path = os.path.join(BASE_DIR, "Downloads")
 
 def get_unique_filename(target_folder, base_name, extension):
     """
@@ -30,7 +31,7 @@ def move_and_rename_videos():
         print("No name entered. Exiting.")
         return
         
-    target_folder = input(r"Enter the target folder path (e.g., C:\Users\taigb\Videos\Series\MySeries): ").strip()
+    target_folder = input(f"Enter the target folder path (e.g., {os.path.join(BASE_DIR, 'Videos', 'Series', 'MySeries')}): ").strip()
     if not target_folder:
         print("No target folder entered. Exiting.")
         return
